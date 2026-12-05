@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SendiJunior",
   "short_name": "SendiJunior",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Conversas, arquivos e fotos dos suportes dentro do Sendi.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA09nWy39mG74sY15ERAcnMPQv7I76SouNONUlVKsZDooWFoXM7NygnfMtBbMyFonoaECdm267munLDsqFAOWbY/oLHJ9L8NVNyiMkwQ1/k66PrCb/ErUOUQTjjAi/2Q2hcU0wuqalodLMJYNuED4svT1rkqkUF1GM/0W2n3jnEzkRzothgKLhS63U8vjZ2nQn0Kf+z4A1m4trkNUd/gKjQyxeziqAZDcB+1Qa6O4vOYU+CutP2NjHhvu6UUlUQIPl8p7Z2P2rpJKvwSF+nllaYOQK1L7Mkf9fK5X16I80iBWLC5Bl4+Xl+MClrChXuVNomP0ApjfxjCNT4aSyj5y1QQIDAQAB",
   "permissions": ["nativeMessaging", "storage", "scripting"],
