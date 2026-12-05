@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Suporte Sendi</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <header>
+    <strong>Suporte</strong>
+    <span id="quem" class="suave"></span>
+    <span id="status-auxiliar" class="status" title="Programa que faz o Ctrl+C funcionar"></span>
+    <button id="sair" class="icone" title="Sair" hidden>⎋</button>
+    <button id="fechar" class="icone" title="Fechar (Esc)">✕</button>
+  </header>
+
+  <div id="atualizacao" class="faixa" hidden>
+    <span>Nova atualização: <b id="atualizacao-versao"></b></span>
+    <button id="atualizar" class="principal">Atualizar</button>
+  </div>
+
+  <!-- Login -->
+  <form id="tela-login" class="login" hidden>
+    <h2>Entrar</h2>
+    <p class="suave">Use o usuário e a senha que o administrador cadastrou.</p>
+    <input id="login-usuario" type="text" placeholder="usuário" autocomplete="username" required>
+    <input id="login-senha" type="password" placeholder="senha" autocomplete="current-password" required>
+    <button class="principal" type="submit">Entrar</button>
+    <p id="login-erro" class="erro"></p>
+  </form>
+
+  <!-- Aplicativo -->
+  <div id="tela-app" hidden>
+    <nav>
+      <button class="aba ativa" data-aba="conversas">Conversas <span id="nao-lidas" class="contador" hidden></span></button>
+      <button class="aba" data-aba="arquivos">Arquivos</button>
+      <button class="aba" data-aba="fotos">Fotos</button>
+    </nav>
+    <section data-aba="conversas" id="conversas"></section>
+    <section data-aba="arquivos" id="arquivos" hidden></section>
+    <section data-aba="fotos" id="fotos" hidden></section>
+  </div>
+
+  <div id="carregando" class="carregando">Carregando…</div>
+  <div id="avisos"></div>
+
+  <script src="lib/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="util.js"></script>
+  <script src="auxiliar.js"></script>
+  <script src="banco.js"></script>
+  <script src="zip.js"></script>
+  <script src="explorador.js"></script>
+  <script src="conversas.js"></script>
+  <script src="atualizacao.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

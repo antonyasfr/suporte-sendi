@@ -1,0 +1,9 @@
+# Nunca publicar
+chave-privada-NAO-COMPARTILHAR.xml
+*.pem
+
+# Gerados
+dist/
+auxiliar/*.exe
+auxiliar/*.exe.old
+extensao/instalacao.json
