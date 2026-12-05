@@ -60,7 +60,7 @@ function criarExplorador(raiz, area) {
     return ids;
   }
 
-  const CAMPOS = 'id, area, nome, caminho, tamanho, tipo, pasta_id, enviado_por, criado_em, apagado_em, apagado_por';
+  const CAMPOS = 'id, area, nome, caminho, tamanho, mime:tipo, pasta_id, enviado_por, criado_em, apagado_em, apagado_por';
 
   async function carregar() {
     lista.classList.add('carregando-lista');
@@ -72,8 +72,8 @@ function criarExplorador(raiz, area) {
         const { data, error } = await q;
         if (error) throw error;
         est.itens = [
-          ...ativas().filter((p) => p.pai_id === est.pastaId).sort(ordenar).map((p) => ({ tipo: 'pasta', ...p })),
-          ...data.sort(ordenar).map((a) => ({ tipo: 'arquivo', ...a })),
+          ...ativas().filter((p) => p.pai_id === est.pastaId).sort(ordenar).map((p) => ({ ...p, tipo: 'pasta' })),
+          ...data.sort(ordenar).map((a) => ({ ...a, tipo: 'arquivo' })),
         ];
       } else if (est.modo === 'busca') {
         const termo = `%${est.busca.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
@@ -82,8 +82,8 @@ function criarExplorador(raiz, area) {
         if (error) throw error;
         const t = est.busca.toLowerCase();
         est.itens = [
-          ...ativas().filter((p) => p.nome.toLowerCase().includes(t)).sort(ordenar).map((p) => ({ tipo: 'pasta', ...p })),
-          ...data.map((a) => ({ tipo: 'arquivo', ...a })),
+          ...ativas().filter((p) => p.nome.toLowerCase().includes(t)).sort(ordenar).map((p) => ({ ...p, tipo: 'pasta' })),
+          ...data.map((a) => ({ ...a, tipo: 'arquivo' })),
         ];
       } else if (est.modo === 'antigos') {
         const { data, error } = await sb.from('arquivos').select(CAMPOS)
@@ -93,8 +93,8 @@ function criarExplorador(raiz, area) {
         const juntoComPai = (paiId, quando) => est.pastas.get(paiId)?.apagado_em === quando;
         est.itens = [
           ...[...est.pastas.values()].filter((p) => p.apagado_em && !juntoComPai(p.pai_id, p.apagado_em))
-            .map((p) => ({ tipo: 'pasta', ...p })),
-          ...data.filter((a) => !juntoComPai(a.pasta_id, a.apagado_em)).map((a) => ({ tipo: 'arquivo', ...a })),
+            .map((p) => ({ ...p, tipo: 'pasta' })),
+          ...data.filter((a) => !juntoComPai(a.pasta_id, a.apagado_em)).map((a) => ({ ...a, tipo: 'arquivo' })),
         ].sort((a, b) => b.apagado_em.localeCompare(a.apagado_em));
       }
       est.sel.clear();
