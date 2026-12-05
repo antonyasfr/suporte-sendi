@@ -215,10 +215,11 @@ function criarExplorador(raiz, area) {
     if (n) {
       const itens = selecionados();
       const soArquivos = itens.every((i) => i.tipo !== 'pasta' && !i.pastaZip);
-      rodape.replaceChildren(
+      rodape.replaceChildren(...[
         el('span', { text: `${n} selecionado(s)` }),
         el('button', { text: '⧉ Copiar (Ctrl+C)', class: 'principal', onclick: () => copiar(itens) }),
-        soArquivos ? el('button', { text: '↓ Baixar', onclick: () => itens.forEach(baixar) }) : null);
+        soArquivos ? el('button', { text: '↓ Baixar', onclick: () => itens.forEach(baixar) }) : null,
+      ].filter(Boolean));
     }
     if (est.modo === 'antigos') desenharAcoesAntigos();
   }
