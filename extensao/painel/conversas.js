@@ -91,6 +91,7 @@ const Conversas = (() => {
     telaLista.hidden = true; telaConversa.hidden = false;
     $('.conversa-nome', cabecalho).textContent = Banco.nomeDe(id);
     painelFig.hidden = true;
+    Fundos.aplicar(areaMsgs, id);
     desenharMensagens();
     marcarLida(id); atualizarContador();
     texto.focus();
@@ -289,7 +290,9 @@ const Conversas = (() => {
     telaLista = el('div', { class: 'lista-conversas' });
     cabecalho = el('div', { class: 'conversa-topo' },
       el('button', { class: 'icone', text: '‹', title: 'Voltar', onclick: fecharConversa }),
-      el('b', { class: 'conversa-nome' }));
+      el('b', { class: 'conversa-nome' }),
+      el('button', { class: 'icone botao-fundo', text: '🎨', title: 'Fundo da conversa',
+        onclick: () => Fundos.escolher(est.aberta, () => Fundos.aplicar(areaMsgs, est.aberta)) }));
     areaMsgs = el('div', { class: 'mensagens' });
     painelFig = el('div', { class: 'painel-fig', hidden: true });
     seletorAnexo = el('input', { type: 'file', multiple: true, hidden: true, onchange: () => { enviarAnexos([...seletorAnexo.files]); seletorAnexo.value = ''; } });
@@ -323,7 +326,7 @@ const Conversas = (() => {
       if (lendoAgora()) { marcarLida(est.aberta); atualizarContador(); }
     });
 
-    await Promise.all([carregarFigurinhas(), carregarMensagens()]);
+    await Promise.all([carregarFigurinhas(), carregarMensagens(), Fundos.carregar()]);
     desenharLista();
     ouvir();
     limparMeusAnexos();
