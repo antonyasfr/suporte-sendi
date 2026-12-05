@@ -1,4 +1,4 @@
-# Suporte Sendi
+# SendiJunior
 
 Extensão para os suportes usarem dentro do Sendi (`suportevuca.sendi.chat`): conversas, arquivos e fotos.
 

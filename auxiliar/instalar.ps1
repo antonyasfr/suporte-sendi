@@ -1,4 +1,4 @@
-# Instala o auxiliar do Suporte Sendi para o usuario atual (nao precisa de administrador).
+# Instala o auxiliar do SendiJunior para o usuario atual (nao precisa de administrador).
 # Registra em todos os navegadores: Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Chromium e Firefox.
 
 $ErrorActionPreference = 'Stop'
@@ -22,11 +22,11 @@ $manChromium = Join-Path $destino "$NOME.chromium.json"
 $manFirefox  = Join-Path $destino "$NOME.firefox.json"
 
 $jsonChromium = [ordered]@{
-    name = $NOME; description = 'Auxiliar do Suporte Sendi'; path = $exe; type = 'stdio'
+    name = $NOME; description = 'Auxiliar do SendiJunior'; path = $exe; type = 'stdio'
     allowed_origins = @($IDS_CHROMIUM | ForEach-Object { "chrome-extension://$_/" })
 } | ConvertTo-Json
 $jsonFirefox = [ordered]@{
-    name = $NOME; description = 'Auxiliar do Suporte Sendi'; path = $exe; type = 'stdio'
+    name = $NOME; description = 'Auxiliar do SendiJunior'; path = $exe; type = 'stdio'
     allowed_extensions = @($ID_FIREFOX)
 } | ConvertTo-Json
 [IO.File]::WriteAllText($manChromium, $jsonChromium, $utf8)

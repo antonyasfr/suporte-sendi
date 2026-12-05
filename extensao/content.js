@@ -42,7 +42,7 @@
     </style>
     <div class="painel"></div>
     <div class="balao" hidden></div>
-    <button class="botao" title="Suporte (Alt+Shift+S)">SUP<span class="contador" hidden></span></button>
+    <button class="botao" title="SendiJunior (Alt+Shift+S)">SUP<span class="contador" hidden></span></button>
   `;
 
   const painel = sombra.querySelector('.painel');
