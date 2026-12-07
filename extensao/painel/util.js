@@ -46,6 +46,7 @@ function iconeArquivo(nome) {
   if (e === 'exe' || e === 'msi') return '⚙️';
   if (EXT_IMAGEM.includes(e)) return '🖼️';
   if (e === 'pdf') return '📕';
+  if (['html', 'htm', 'mht', 'mhtml'].includes(e)) return '🌐';
   if (['txt', 'log', 'ini', 'cfg', 'json', 'xml'].includes(e)) return '📄';
   return '📄';
 }

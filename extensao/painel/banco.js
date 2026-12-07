@@ -45,7 +45,7 @@ const Banco = {
       x.setRequestHeader('Authorization', `Bearer ${session.access_token}`);
       x.setRequestHeader('apikey', CONFIG.SUPABASE_CHAVE);
       x.setRequestHeader('x-upsert', 'false');
-      x.setRequestHeader('Content-Type', arquivo.type || 'application/octet-stream');
+      x.setRequestHeader('Content-Type', tipoParaEnvio(arquivo));
       x.upload.onprogress = (e) => e.lengthComputable && aoProgresso?.(e.loaded / e.total);
       x.onload = () => (x.status < 300 ? resolve() : reject(new Error(`Falha no envio (${x.status}): ${x.responseText.slice(0, 160)}`)));
       x.onerror = () => reject(new Error('Sem conexão com o servidor.'));
@@ -76,6 +76,16 @@ const Banco = {
     document.body.append(a); a.click(); a.remove();
   },
 };
+
+// O Supabase recusa (ou desarma) arquivos do tipo página da web. Esses vão como
+// "arquivo comum": o conteúdo é o mesmo, só muda o rótulo usado no envio.
+const EXT_PAGINA = ['html', 'htm', 'xhtml', 'mht', 'mhtml', 'svg', 'xml', 'js', 'mjs'];
+function tipoParaEnvio(arquivo) {
+  if (EXT_PAGINA.includes(extensao(arquivo.name)) || /html|xml|javascript|svg/i.test(arquivo.type)) {
+    return 'application/octet-stream';
+  }
+  return arquivo.type || 'application/octet-stream';
+}
 
 // Ctrl+C de verdade (para colar no AnyDesk, na área de trabalho, no chat do cliente).
 // itens: [{ bucket, caminho, nome, pasta? }] ou [{ blob, nome }]

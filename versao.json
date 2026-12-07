@@ -1,5 +1,5 @@
 {
-    "versao":  "0.3.3",
-    "notas":  "Correcao: nomes das pastas aparecem inteiros",
-    "zip":  "https://github.com/antonyasfr/suporte-sendi/releases/download/v0.3.3/suporte-sendi.zip"
+    "versao":  "0.3.4",
+    "notas":  "Arquivos HTML podem ser enviados",
+    "zip":  "https://github.com/antonyasfr/suporte-sendi/releases/download/v0.3.4/suporte-sendi.zip"
 }
